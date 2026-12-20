@@ -7,7 +7,7 @@ Gizlet OS Schema 5 zero-binary launcher shell (`io.gizlet.openbryo-nv`) for runn
 - **Supported local data layouts**:
   - OpenBryo packed standalone (`ports/fallout-new-vegas/.openbryo/pack.json` + `.openbryo/index.obidx`)
   - Full PC / Steam / GOG installation (`Fallout New Vegas/Data/FalloutNV.esm`)
-  - Bare raw `Data/` directory (`FalloutNV.esm`)
+  - Contents of the raw `Data/` directory copied into `ports/fallout-new-vegas/` (`FalloutNV.esm` with the archives)
 
 ## Build & Verify Locally
 

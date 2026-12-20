@@ -101,6 +101,23 @@ class TestOpenBryoNvPackaging(unittest.TestCase):
         doc = pack.load_toml(REPO_ROOT / "gizlet.toml")
         pack.validate_gizlet_toml(doc, REPO_ROOT)
 
+    def test_controller_guide(self) -> None:
+        doc = pack.load_toml(REPO_ROOT / "gizlet.toml")
+        controls = {c['button']: c for c in doc['controls']}
+        for button, expected in {
+            'l': ('L1', 'L2', 'L3'), 'r': ('R1', 'R2', 'R3'),
+            'dpad': ('ammo', 'weapons'), 'select': ('quests', 'Select + Start'),
+            'start': ('save', 'wait'),
+        }.items():
+            for token in expected:
+                self.assertIn(token, controls[button]['action'])
+            for lang in ('zh-CN', 'zh-TW'):
+                self.assertTrue(controls[button]['actions'][lang].strip())
+        self.assertNotIn('move', controls['dpad']['action'].lower())
+        self.assertIn('退出', controls['select']['actions']['zh-CN'])
+        self.assertIn('R2 开火', controls['r']['actions']['zh-CN'])
+        self.assertIn('L2 瞄准', controls['l']['actions']['zh-CN'])
+
     def test_pack_roundtrip_and_determinism(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             d1 = Path(td) / "a"

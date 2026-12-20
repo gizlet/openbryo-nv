@@ -1,20 +1,16 @@
-# 《辐射：新维加斯》（OpenBryo 启动壳）
+# 在掌机上使用 OpenBryo
 
-基于共享纯净室 Rust 引擎运行时 [`github.com/gizlet/openbryo`](https://github.com/gizlet/openbryo)（`io.gizlet.runtime-openbryo`）的 Gizlet OS Schema 5 掌机启动壳。
+安装启动器时，质子 OS 会一起安装共享引擎。请自备合法取得的 PC 版游戏数据。当前为开发测试版，建议保留独立存档。
 
-> **零版权素材声明**：本启动壳不包含任何受版权保护的游戏数据、脚本、音频、模型、贴图或官方美术资源。你需要自备合法拥有的 PC（Steam / GOG）版游戏数据。
+## 准备数据
 
-## 如何准备游戏数据
+- **离线包**　把打包输出目录整体复制到 TF2 卡或 TF1 用户分区的 `ports/fallout-new-vegas/`，保留隐藏目录 `.openbryo/`，以及音乐和音频子目录。
+- **原版文件**　将 `Data/` 内的全部内容复制到同一个位置。确认能直接看到 `FalloutNV.esm` 和配套 BSA 档案。也可以保留完整的 `Fallout New Vegas/Data/` 安装结构。
 
-将你的游戏数据放入 TF2 卡（推荐路径 `ports/fallout-new-vegas/`）或 TF1 用户分区，然后在掌机进入 **设置 → 资源扫描 → 建立 / 更新索引**，系统即可自动识别并只读挂载为 `Data/`：
+进入 **设置 → 资源扫描 → 建立 / 更新索引**。扫描后若仍提示缺少数据，检查是否多套了一层目录。只读挂载的素材可以随卡移动，存档留在当前用户档案中。
 
-1. **OpenBryo 离线优化包（推荐，最省内存与加载最快）**：
-   用 `openbryo pack` 从你自备的 PC `Data/` 烘焙出掌机优化包（ETC2 压缩贴图、Havok 碰撞、流式区块、语音与电台），将整个目录放进 `ports/fallout-new-vegas/`（内含 `.openbryo/pack.json` 与 `.openbryo/index.obidx`）。
-2. **PC / Steam / GOG 原版目录**：
-   直接放入包含 `Data/FalloutNV.esm` 与 `.bsa` 的原版游戏目录，或将原版 `Data/` 内容放入 `ports/fallout-new-vegas/`。
+## 常用按键
 
-## 引擎特性
+左摇杆移动，右摇杆转动视角。按住 L1 冲刺，按下左摇杆潜行，按下右摇杆切换视角。Select 打开任务页，Start 打开暂停菜单，可在里面存档和等待。**同时按下 Select 和 Start 会退出游戏。**
 
-- 108/108 ESM 全记录解析与 328/328 SCDA 脚本指令覆盖。
-- Havok 碰撞物理、第一人称蒙皮双臂/护甲袖与哔哔小子 3000、平开/滑门动画、GPU 硬件蒙皮与 Mali-G31 零 `discard` 高帧管线。
-- 四模式动态灯光、哔哔小子照明、第一人称弹簧后坐力/硝烟/抛壳、3D 物理断肢血迹，以及按用户档案隔离的独立存档。
+商店封面与图标为示意插画。图集展示操作和配置指南。画面清晰度、语音和过场视频取决于你提供的素材。

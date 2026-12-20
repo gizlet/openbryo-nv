@@ -5,14 +5,13 @@ kind = "app"
 category = "game"
 platform = "port"
 subcategories = ["rpg", "action"]
-description = "Requires Gizlet OS 0.24.2 or later. Clean-room OpenBryo launcher shell for Fallout: New Vegas on handhelds. Bundles zero copyrighted game files; supply your own PC/Steam/GOG Data/ or OpenBryo packed data on TF2/TF1 for automatic read-only mounting."
+description = "Development build for Gizlet OS 0.24.2 or later. Play using your own PC game files or an OpenBryo pack on a TF card. The launcher installs the shared engine. Campaign compatibility is still being tested."
 color = "#c88628"
 license = "MIT"
 runtime = 1
 icon = "store/icon.png"
 cover = "store/cover.jpg"
 screenshots = [
-  "store/screenshots/scene.jpg",
   "store/screenshots/controls.png",
   "store/screenshots/runtime.png",
 ]
@@ -22,8 +21,8 @@ zh-CN = "辐射：新维加斯"
 zh-TW = "異塵餘生：新維加斯"
 
 [descriptions]
-zh-CN = "需质子 OS 0.24.2 或更高版本。《辐射：新维加斯》纯净室 OpenBryo 引擎掌机启动壳，不含任何版权游戏素材。将你自备的正版 Data/ 或 OpenBryo 离线优化包放入 TF2/TF1 卡后扫描，即可自动只读挂载并游玩。"
-zh-TW = "需質子 OS 0.24.2 或更新版本。《異塵餘生：新維加斯》純淨室 OpenBryo 引擎掌機啟動殼，不含任何版權遊戲素材。將你自備的正版 Data/ 或 OpenBryo 離線最佳化包放入 TF2/TF1 卡後掃描，即可自動唯讀掛載遊玩。"
+zh-CN = "开发测试版，需质子 OS 0.24.2 或更高版本。请自备 PC 版游戏数据或 OpenBryo 离线包。安装时会自动获取共享引擎。主线兼容性仍在验证中。"
+zh-TW = "開發測試版，需質子 OS 0.24.2 或更新版本。請自備 PC 版遊戲資料或 OpenBryo 離線包。安裝時會自動取得共用引擎。主線相容性仍在驗證中。"
 
 [about]
 en = "store/about.en.md"
@@ -34,8 +33,8 @@ website = "https://github.com/gizlet/openbryo"
 
 [[controls]]
 button = "dpad"
-action = "Move / Navigate menus (Left stick + D-Pad)"
-actions = { zh-CN = "移动与菜单导航（左摇杆 / 方向键）", zh-TW = "移動與選單導航（左搖桿 / 方向鍵）" }
+action = "Menus. Up heals, left/right weapons, down ammo or hint"
+actions = { zh-CN = "菜单导航。上用治疗针，左右切换武器，下切换弹药或显示提示", zh-TW = "選單導航。上使用治療針，左右切換武器，下切換彈藥或顯示提示" }
 
 [[controls]]
 button = "a"
@@ -59,23 +58,23 @@ actions = { zh-CN = "跳跃", zh-TW = "跳躍" }
 
 [[controls]]
 button = "l"
-action = "Sneak (L1) / Aim down sights (L2)"
-actions = { zh-CN = "潜行（L1）/ 机瞄（L2）", zh-TW = "潛行（L1）/ 機瞄（L2）" }
+action = "Hold L1 to sprint. L2 aims. L3 toggles sneak"
+actions = { zh-CN = "按住 L1 冲刺，L2 瞄准，按下左摇杆 L3 切换潜行", zh-TW = "按住 L1 衝刺，L2 瞄準，按下左搖桿 L3 切換潛行" }
 
 [[controls]]
 button = "r"
-action = "V.A.T.S. (R1) / Attack & fire (R2)"
-actions = { zh-CN = "V.A.T.S.（R1）/ 攻击开火（R2）", zh-TW = "V.A.T.S.（R1）/ 攻擊開火（R2）" }
+action = "R1 opens V.A.T.S. R2 fires. R3 switches view"
+actions = { zh-CN = "R1 打开 V.A.T.S.，R2 开火，按下右摇杆 R3 切换视角", zh-TW = "R1 開啟 V.A.T.S.，R2 開火，按下右搖桿 R3 切換視角" }
 
 [[controls]]
 button = "start"
-action = "Open pause and save menu"
-actions = { zh-CN = "打开暂停与存档菜单", zh-TW = "開啟暫停與存檔選單" }
+action = "Pause, save or wait"
+actions = { zh-CN = "暂停、存档或等待", zh-TW = "暫停、存檔或等待" }
 
 [[controls]]
 button = "select"
-action = "Wait menu / Toggle 1st & 3rd person view"
-actions = { zh-CN = "等待菜单 / 切换第一与第三人称", zh-TW = "等待選單 / 切換第一與第三人稱" }
+action = "Open quests. Select + Start quits the game"
+actions = { zh-CN = "打开任务页。与 Start 同时按下会退出游戏", zh-TW = "開啟任務頁。與 Start 同時按下會退出遊戲" }
 
 [[assets]]
 name = "gamedata"
